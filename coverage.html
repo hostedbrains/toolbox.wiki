@@ -55,7 +55,7 @@
 			<div id="nav">
 				<select id="files">
 				
-				<option value="file0">github.com/hostedbrains/toolbox/tools.go (94.4%)</option>
+				<option value="file0">github.com/hostedbrains/toolbox/tools.go (94.5%)</option>
 				
 				</select>
 			</div>
@@ -518,6 +518,14 @@ func (t *Tools) ErrorXML(w http.ResponseWriter, err error, status ...int) error 
         payload.Message = err.Error()
 
         return t.WriteXML(w, statusCode, payload)</span>
+}
+
+// CheckFileExist Checks if a file exists.
+func (t *Tools) CheckFileExist(filePath string) bool <span class="cov8" title="1">{
+        if _, err := os.Stat(filePath); os.IsNotExist(err) </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">return true</span>
 }
 </pre>
 		
