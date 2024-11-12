@@ -55,7 +55,7 @@
 			<div id="nav">
 				<select id="files">
 				
-				<option value="file0">github.com/hostedbrains/toolbox/tools.go (81.0%)</option>
+				<option value="file0">github.com/hostedbrains/toolbox/tools.go (85.8%)</option>
 				
 				</select>
 			</div>
@@ -596,7 +596,7 @@ func (t *Tools) LoggerGet(logLevelInt int, appEnv string, logFileName string) ze
         <span class="cov0" title="0">return log</span>
 }
 
-func (t *Tools) LoadVersionInfo(configName string, configType string, configFile string) VersionData <span class="cov0" title="0">{
+func (t *Tools) LoadVersionInfo(configName string, configType string, configFile string) VersionData <span class="cov8" title="1">{
         viper.SetConfigName(configName)
         viper.SetConfigType(configType)
         viper.SetConfigFile(configFile)
@@ -605,10 +605,10 @@ func (t *Tools) LoadVersionInfo(configName string, configType string, configFile
                 fmt.Printf("Error reading config file, %s", err)
                 return VersionData{}
         }</span>
-        <span class="cov0" title="0">var versionData VersionData
-        versionData.Version = viper.Get("version").(string)
-        versionData.Builddate = viper.Get("builddate").(string)
-        versionData.Githash = viper.Get("githash").(string)
+        <span class="cov8" title="1">var versionData VersionData
+        versionData.Version = viper.Get("buildutil.versiondata.version").(string)
+        versionData.Builddate = viper.Get("buildutil.versiondata.builddate").(string)
+        versionData.Githash = viper.Get("buildutil.versiondata.githash").(string)
         return versionData</span>
 }
 </pre>
