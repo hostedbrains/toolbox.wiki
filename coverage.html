@@ -69,7 +69,26 @@
 		</div>
 		<div id="content">
 		
-		<pre class="file" id="file0" style="display: none">package toolbox
+		<pre class="file" id="file0" style="display: none">// Package toolbox Copyright (c) 2024 Hostedbrains.
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in
+// all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+// THE SOFTWARE.
+package toolbox
 
 import (
         "bytes"
@@ -547,6 +566,7 @@ func (t *Tools) CheckFileExist(filePath string) bool <span class="cov8" title="1
         <span class="cov8" title="1">return true</span>
 }
 
+// LoggerGet initializes and returns a zerolog.Logger instance with specified log level, environment, and log file name.
 func (t *Tools) LoggerGet(logLevelInt int, appEnv string, logFileName string) zerolog.Logger <span class="cov0" title="0">{
         once.Do(func() </span><span class="cov0" title="0">{
                 zerolog.ErrorStackMarshaler = pkgerrors.MarshalStack
@@ -596,6 +616,7 @@ func (t *Tools) LoggerGet(logLevelInt int, appEnv string, logFileName string) ze
         <span class="cov0" title="0">return log</span>
 }
 
+// LoadVersionInfo reads version information from a configuration file and returns a populated VersionData object.
 func (t *Tools) LoadVersionInfo(configName string, configType string, configFile string) VersionData <span class="cov8" title="1">{
         viper.SetConfigName(configName)
         viper.SetConfigType(configType)
